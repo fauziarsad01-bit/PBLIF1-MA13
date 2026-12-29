@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T&B – Temuan Barang Hilang Polibatam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><img class="logo" src="logo.png" alt="Logo T&amp;B Polibatam"><div><b>Temuan Barang</b></div></div>
+  <button class="cta" data-go="buat">+ Buat Laporan</button>
+  <nav>
+    <a data-go="beranda">🏠 Beranda</a>
+    <a data-go="cari">🔍 Pencarian</a>
+    <a data-go="notif">🔔 Notifikasi <i class="bg" id="bn" hidden>0</i></a>
+    <a data-go="rekap">📊 Rekap Laporan</a>
+    <a data-go="admklaim" class="adm">✅ Verifikasi Klaim <i class="bg" id="bk" hidden>0</i></a>
+    <a data-go="kat" class="adm">📁 Kelola Kategori</a>
+  </nav>
+  <button class="adminbtn" id="btnadm">🔒 Login Admin</button>
+</aside>
+
+<div id="main">
+  <header>
+    <h1 id="jud">Beranda Overview</h1>
+    <button class="ghost" id="kembali">← Kembali</button>
+  </header>
+
+  <!-- BERANDA -->
+  <section id="v-beranda">
+    <div class="hero">
+      <h2>Kehilangan atau Menemukan Barang?</h2>
+      <p>Laporkan barang hilang atau temuan di lingkungan kampus Polibatam. Pemilik dapat mengajukan klaim, lalu admin memverifikasi sebelum barang dikembalikan.</p>
+      <button class="cta" data-go="buat">+ Buat Laporan Sekarang</button>
+    </div>
+    <div class="stats" id="st"></div>
+    <div class="bar">
+      <input id="q1" type="search" placeholder="Cari nama barang, lokasi, ciri-ciri...">
+      <button class="chip on" data-act="chip" data-id="Semua">Semua</button>
+      <button class="chip" data-act="chip" data-id="Hilang">Hilang</button>
+      <button class="chip" data-act="chip" data-id="Ditemukan">Ditemukan</button>
+    </div>
+    <div class="grid" id="l-ber"></div>
+  </section>
+
+  <!-- PENCARIAN -->
+  <section id="v-cari">
+    <div class="bar">
+      <input id="q2" type="search" placeholder="Ketik kata kunci...">
+      <select id="fk"><option value="">Semua kategori</option></select>
+      <select id="fjenis" aria-label="Jenis laporan"><option value="Semua">Semua jenis</option><option>Hilang</option><option>Ditemukan</option></select>
+      <select id="fprg" aria-label="Status laporan"><option value="">Semua status</option><option>Aktif</option><option>Cocok / Ditemukan</option><option>Dikembalikan</option><option>Ditutup</option></select>
+    </div>
+    <div class="grid" id="l-cari"></div>
+  </section>
+
+  <!-- BUAT LAPORAN -->
+  <section id="v-buat">
+    <form id="fb" class="box narrow" enctype="multipart/form-data">
+      <h2>Jenis Laporan</h2>
+      <div class="tgl">
+        <button type="button" class="tg" data-act="jenis" data-id="Hilang">⚠️ Barang Hilang</button>
+        <button type="button" class="tg" data-act="jenis" data-id="Ditemukan">💡 Barang Ditemukan</button>
+      </div>
+      <label>Nama Barang<input name="nama" maxlength="100" required placeholder="Contoh: Laptop ASUS Zenbook"></label>
+      <div class="dua">
+        <label>Kategori<select id="fkat" name="kategori" required></select></label>
+        <label>Lokasi<select id="flok" name="lokasi" required></select></label>
+      </div>
+      <div class="dua">
+        <label>Tanggal<input id="ftgl" type="date" name="tanggal" required></label>
+        <label>Kontak (WA / Email)<input name="kontak" required placeholder="08xx-xxxx-xxxx"></label>
+      </div>
+      <label>Ciri-Ciri Barang<textarea name="deskripsi" rows="4" required placeholder="Warna, merek, tanda khusus..."></textarea></label>
+      <label>Foto (opsional, JPG/PNG/WEBP maks 2 MB)<input type="file" name="foto" accept="image/jpeg,image/png,image/webp"></label>
+      <p class="er" id="err"></p>
+      <button type="submit" class="btn full">Kirim Laporan</button>
+    </form>
+  </section>
+
+  <!-- DETAIL (diisi script.js) -->
+  <section id="v-detail"></section>
+
+  <!-- KLAIM -->
+  <section id="v-klaim">
+    <form id="fk2" class="box narrow">
+      <h2>Klaim: <span id="kl-nama"></span></h2>
+      <div class="dua">
+        <label>Nama Lengkap<input name="nama" required></label>
+        <label>NIM / NIP<input name="nim" required></label>
+      </div>
+      <label>Nomor WA<input name="kontak" required placeholder="08xx"></label>
+      <label>Bukti Kepemilikan<textarea name="bukti" rows="4" required placeholder="Sebutkan ciri yang hanya diketahui pemilik..."></textarea></label>
+      <p class="er" id="err2"></p>
+      <button type="submit" class="btn full">Kirim Klaim</button>
+    </form>
+  </section>
+
+  <!-- NOTIFIKASI, REKAP, VERIFIKASI (diisi script.js) -->
+  <section id="v-notif"></section>
+  <section id="v-rekap"></section>
+  <section id="v-admklaim"></section>
+
+  <!-- KELOLA KATEGORI -->
+  <section id="v-kat">
+    <div class="bar">
+      <input id="qk" type="search" placeholder="Cari kategori...">
+      <button class="btn" data-act="ktambah">+ Tambah Kategori</button>
+    </div>
+    <div id="l-kat"></div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="v-login">
+    <form id="fl" class="box narrow" style="max-width:440px">
+      <h2>Login Administrator</h2>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="er" id="err3"></p>
+      <button type="submit" class="btn full">Masuk</button>
+    </form>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
